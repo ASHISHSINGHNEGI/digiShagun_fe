@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* DigiShagun — ceremonial ivory, maroon and gold. Large, calm, readable. */
+@theme {
+  --color-ivory: #fbf6ee;
+  --color-paper: #fffdf8;
+  --color-ink: #2a1a1f;
+  --color-muted: #6b5a5e;
+  --color-line: #e8dccb;
+  --color-line-strong: #d6c4ab;
+
+  --color-maroon-50: #fbf0f1;
+  --color-maroon-100: #f4d9dc;
+  --color-maroon-600: #8d2433;
+  --color-maroon-700: #7a1f2b;
+  --color-maroon-800: #5c1520;
+
+  --color-gold-100: #f6ecd2;
+  --color-gold-300: #e3c77f;
+  --color-gold-500: #b8892e;
+  --color-gold-700: #8a6418;
+
+  /* status (always shown with a label + icon, never colour alone) */
+  --color-ok: #2f6b3f;
+  --color-ok-bg: #e7f2e9;
+  --color-wait: #8a5a00;
+  --color-wait-bg: #fbf0d6;
+  --color-bad: #a12a2a;
+  --color-bad-bg: #f9e3e1;
+
+  /* chart palette — validated (dataviz validate_palette: all checks pass on #FFFDF8) */
+  --color-chart-1: #a3333f;
+  --color-chart-2: #b37400;
+  --color-chart-3: #007e9e;
+  --color-chart-grid: #ece3d6;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-source), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+html {
+  /* Slightly larger base for older relatives. */
+  font-size: 106.25%; /* 17px */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Decorative border used on invitation cards */
+.ornate {
+  background-image:
+    linear-gradient(var(--color-paper), var(--color-paper)),
+    linear-gradient(135deg, var(--color-gold-300), var(--color-gold-500) 40%, var(--color-gold-300));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 1.5px solid transparent;
+}
+
+.divider-motif {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold-500);
+}
+.divider-motif::before,
+.divider-motif::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--color-gold-300), transparent);
+}
+
+/* Public page themes */
+.theme-maroon   { --accent: #7a1f2b; --accent-dark: #5c1520; --accent-soft: #f4d9dc; }
+.theme-marigold { --accent: #b4500f; --accent-dark: #8a3b08; --accent-soft: #fbe3cf; }
+.theme-emerald  { --accent: #1f5e4a; --accent-dark: #164436; --accent-soft: #d8ece4; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
