@@ -1,32 +1,74 @@
 @import "tailwindcss";
 
-/* DigiShagun — ceremonial ivory, maroon and gold. Large, calm, readable. */
+/* DigiShagun — ceremonial parchment, deep maroon and soft gold. */
 @theme {
-  --color-ivory: #fbf6ee;
-  --color-paper: #fffdf8;
-  --color-ink: #2a1a1f;
-  --color-muted: #6b5a5e;
-  --color-line: #e8dccb;
-  --color-line-strong: #d6c4ab;
+  /* Reference design tokens */
+  --color-gold-soft: #F5E7BA;
+  --color-on-gold-soft: #452B00;
+  --color-parchment: #FBF7F2;
+  --color-parchment-card: #F5EFE6;
 
-  --color-maroon-50: #fbf0f1;
-  --color-maroon-100: #f4d9dc;
-  --color-maroon-600: #8d2433;
-  --color-maroon-700: #7a1f2b;
-  --color-maroon-800: #5c1520;
+  --color-light-primary: #5B0211;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #7A1C24;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #825500;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEBA50;
+  --color-light-on-secondary-container: #452B00;
+  --color-light-tertiary: #00302F;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #004847;
+  --color-light-on-tertiary-container: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F7;
+  --color-light-on-background: #231919;
+  --color-light-surface: #FFF8F7;
+  --color-light-surface-dim: #E9D5D5;
+  --color-light-surface-bright: #FFF8F7;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF0EF;
+  --color-light-surface-container: #FEE9E8;
+  --color-light-surface-container-high: #F8E4E3;
+  --color-light-surface-container-highest: #F2DEDD;
+  --color-light-on-surface: #231919;
+  --color-light-surface-variant: #FADBDA;
+  --color-light-on-surface-variant: #564241;
+  --color-light-outline: #8A7171;
+  --color-light-outline-variant: #DDC0BF;
+  --color-light-inverse-surface: #392D2D;
+  --color-light-inverse-on-surface: #FFEDEC;
+  --color-light-inverse-primary: #FFB3B2;
 
-  --color-gold-100: #f6ecd2;
-  --color-gold-300: #e3c77f;
-  --color-gold-500: #b8892e;
-  --color-gold-700: #8a6418;
+  /* Existing app semantic tokens (harmonized for dashboard, auth, and wedding pages) */
+  --color-ivory: #FBF7F2;
+  --color-paper: #FFFDF8;
+  --color-ink: #231919;
+  --color-muted: #564241;
+  --color-line: #DDC0BF;
+  --color-line-strong: #C9A9A8;
+
+  --color-maroon-50: #FFF0EF;
+  --color-maroon-100: #F8E4E3;
+  --color-maroon-600: #8D2433;
+  --color-maroon-700: #7A1C24;
+  --color-maroon-800: #5B0211;
+
+  --color-gold-100: #F5E7BA;
+  --color-gold-300: #E3C77F;
+  --color-gold-500: #B8892E;
+  --color-gold-700: #825500;
 
   /* status (always shown with a label + icon, never colour alone) */
-  --color-ok: #2f6b3f;
-  --color-ok-bg: #e7f2e9;
-  --color-wait: #8a5a00;
-  --color-wait-bg: #fbf0d6;
-  --color-bad: #a12a2a;
-  --color-bad-bg: #f9e3e1;
+  --color-ok: #00302F;
+  --color-ok-bg: #E7F2E9;
+  --color-wait: #825500;
+  --color-wait-bg: #F5E7BA;
+  --color-bad: #BA1A1A;
+  --color-bad-bg: #FFDAD6;
 
   /* chart palette — validated (dataviz validate_palette: all checks pass on #FFFDF8) */
   --color-chart-1: #a3333f;
@@ -34,28 +76,123 @@
   --color-chart-3: #007e9e;
   --color-chart-grid: #ece3d6;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-source), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Typography */
+  --font-display: var(--font-playfair), "Playfair", Georgia, serif;
+  --font-headline: var(--font-playfair), "Playfair", Georgia, serif;
+  --font-title: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-red-hat-mono), "Red Hat Mono", monospace;
 
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.25px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  /* Spacing & radii */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-card: 1.25rem;
 }
 
-html {
-  /* Slightly larger base for older relatives. */
-  font-size: 106.25%; /* 17px */
-  -webkit-text-size-adjust: 100%;
+@layer base {
+  html {
+    /* Slightly larger base for older relatives. */
+    font-size: 106.25%; /* 17px */
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-parchment);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
 }
 
-body {
-  background: var(--color-ivory);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  line-height: 1.55;
-}
-
-h1, h2, h3, .font-display {
+.font-display, .font-headline {
   font-family: var(--font-display);
-  letter-spacing: 0.01em;
 }
 
 :focus-visible {
@@ -89,7 +226,7 @@ h1, h2, h3, .font-display {
 }
 
 /* Public page themes */
-.theme-maroon   { --accent: #7a1f2b; --accent-dark: #5c1520; --accent-soft: #f4d9dc; }
+.theme-maroon   { --accent: #7a1c24; --accent-dark: #5b0211; --accent-soft: #f8e4e3; }
 .theme-marigold { --accent: #b4500f; --accent-dark: #8a3b08; --accent-soft: #fbe3cf; }
 .theme-emerald  { --accent: #1f5e4a; --accent-dark: #164436; --accent-soft: #d8ece4; }
 
@@ -99,5 +236,6 @@ h1, h2, h3, .font-display {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

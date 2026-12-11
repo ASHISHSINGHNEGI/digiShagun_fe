@@ -1,42 +1,58 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { Logo } from "./logo";
-import { ButtonLink } from "./ui";
-
-export function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-ivory/90 backdrop-blur">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Logo />
-        <nav className="flex items-center gap-2 sm:gap-4">
-          <Link href="/#pricing" className="hidden px-2 font-semibold text-muted hover:text-maroon-700 sm:block">Pricing</Link>
-          <Link href="/#faq" className="hidden px-2 font-semibold text-muted hover:text-maroon-700 sm:block">FAQ</Link>
-          <Link href="/login" className="px-2 font-semibold text-maroon-700">Sign in</Link>
-          <ButtonLink href="/signup" size="sm">Get started</ButtonLink>
-        </nav>
-      </div>
-    </header>
-  );
-}
+import { VolunteerActivismIcon } from "./icons";
+export { SiteHeader } from "./site-header";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-line bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between">
-        <div className="max-w-sm">
-          <Logo />
-          <p className="mt-3 text-muted">
-            Shagun goes straight from your guests&apos; bank to yours through UPI. DigiShagun never holds money.
+    <footer className="mt-auto bg-parchment border-t border-light-outline-variant">
+      <div className="max-w-[1280px] mx-auto px-gutter-md py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-gutter-md md:gap-gutter-xl text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start gap-gutter-sm max-w-sm">
+            <div className="flex items-center gap-gutter-sm">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-[10px] bg-light-primary-container text-light-on-primary-container">
+                <VolunteerActivismIcon className="size-4" />
+              </span>
+              <span className="font-headline text-title-md md:text-title-lg text-light-primary">
+                DigiShagun · शुभ शगुन
+              </span>
+            </div>
+            <p className="font-body text-body-sm text-light-on-surface-variant">
+              Shagun goes straight from your guests&apos; bank to yours through UPI. DigiShagun never holds money.
+            </p>
+          </div>
+
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center justify-center md:justify-end gap-x-gutter-lg gap-y-gutter-sm"
+          >
+            <Link href="/#why-use" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              क्यों उपयोग करें
+            </Link>
+            <Link href="/#pricing" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              Pricing
+            </Link>
+            <Link href="/#faq" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              FAQ
+            </Link>
+            <Link href="/privacy" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              Privacy
+            </Link>
+            <Link href="/terms" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              Terms
+            </Link>
+            <a href="mailto:hello@digishagun.in" className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+              Contact
+            </a>
+          </nav>
+        </div>
+
+        <div className="border-t border-light-outline-variant pt-gutter-md text-center">
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            © <Year /> DigiShagun. Made with love for Indian weddings.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-muted">
-          <Link href="/#pricing" className="hover:text-maroon-700">Pricing</Link>
-          <Link href="/privacy" className="hover:text-maroon-700">Privacy</Link>
-          <Link href="/terms" className="hover:text-maroon-700">Terms</Link>
-          <a href="mailto:hello@digishagun.in" className="hover:text-maroon-700">Contact</a>
-        </nav>
       </div>
-      <p className="pb-8 text-center text-sm text-muted">© <Year /> DigiShagun. Made with love for Indian weddings.</p>
     </footer>
   );
 }
